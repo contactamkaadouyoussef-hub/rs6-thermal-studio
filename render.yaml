@@ -1,0 +1,11 @@
+services:
+  - type: web
+    name: rs6-thermal-studio
+    runtime: node
+    plan: free
+    buildCommand: npm install
+    startCommand: npm start
+    healthCheckPath: /api/state
+    envVars:
+      - key: PRESENTER_KEY
+        generateValue: true
