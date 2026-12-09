@@ -1,12 +1,4 @@
-// RS6 THERMAL STUDIO — MODIFIEZ CE FICHIER
-// Textes : title, summary, points et takeaway pour chaque diapositive.
-// Images : déposez vos fichiers dans public/images/, puis ajoutez
-// { "src": "images/ma-photo.jpg", "alt": "Description", "caption": "Légende", "credit": "Votre crédit" }
-// dans images: []. photos contient les identifiants des photos d’origine.
-// Pour masquer un schéma : "visual": null. Conservez l’ordre des 16 diapositives.
-// coverImage : "images/rs6.jpg" pour remplacer l’illustration d’accueil.
-// Les chemins sont relatifs au dossier public. Respectez les droits des images.
-
+// Contenu synchronisé avec les 17 diapositives principales du PPT MATLAB.
 const siteContent = {
   "pageTitle": "RS6 Thermal Studio | Trinôme 04",
   "brand": "RS6",
@@ -83,32 +75,32 @@ const siteContent = {
     [
       "01",
       "Modèle physique",
-      5
+      4
     ],
     [
       "02",
       "Modèle mathématique",
-      6
+      7
     ],
     [
       "03",
       "Modèle numérique",
-      8
+      10
     ],
     [
       "04",
       "Modèle informatique",
-      10
+      12
     ],
     [
       "05",
       "Résultats",
-      12
+      13
     ],
     [
       "06",
       "Conclusion",
-      15
+      16
     ]
   ],
   "slides": [
@@ -123,8 +115,8 @@ const siteContent = {
       "visual": {
         "type": "chips",
         "items": [
-          "16 diapositives",
-          "5 étapes",
+          "17 diapositives principales",
+          "6 chapitres",
           "1 application"
         ]
       },
@@ -157,14 +149,15 @@ const siteContent = {
     {
       "number": 3,
       "section": "Introduction",
-      "title": "La démarche en cinq étapes",
-      "summary": "Le projet relie le phénomène réel à une simulation numérique validée.",
+      "title": "Plan de la présentation",
+      "summary": "Du modèle réel aux résultats thermiques.",
       "photos": [],
       "images": [],
       "video": false,
       "visual": {
         "type": "chips",
         "items": [
+          "00 Réel",
           "01 Physique",
           "02 Mathématique",
           "03 Numérique",
@@ -187,7 +180,7 @@ const siteContent = {
         "cad"
       ],
       "images": [],
-      "video": false,
+      "video": true,
       "visual": {
         "type": "chips",
         "items": [
@@ -204,29 +197,6 @@ const siteContent = {
     },
     {
       "number": 5,
-      "section": "Transition",
-      "title": "Du disque à la plaque",
-      "summary": "La vidéo de la soutenance illustre le passage du système réel au modèle simplifié.",
-      "photos": [],
-      "images": [],
-      "video": true,
-      "visual": {
-        "type": "chips",
-        "items": [
-          "Audi RS6",
-          "→ Roue",
-          "→ Disque",
-          "→ Plaque 2D"
-        ]
-      },
-      "points": [
-        "Géométrie, rotation et chauffage par frottement sont idéalisés.",
-        "La plaque en aluminium est imposée par le sujet ; ce n’est pas une copie du disque réel."
-      ],
-      "takeaway": "On isole le phénomène de conduction thermique."
-    },
-    {
-      "number": 6,
       "section": "01 · Physique",
       "title": "Une plaque mince en aluminium",
       "summary": "Plaque de 20 cm de côté, initialement à 20 °C. Un bord est maintenu à 200 °C et les trois autres à 20 °C.",
@@ -244,7 +214,48 @@ const siteContent = {
       "takeaway": "Les hypothèses définissent le domaine et les échanges thermiques."
     },
     {
-      "number": 7,
+      "section": "01 · Physique",
+      "title": "Une conductivité variable",
+      "summary": "Origine de la non-linéarité.",
+      "visual": {
+        "type": "equation",
+        "text": "k(T) = k₀[1 + β(T − T₀)]"
+      },
+      "points": [
+        "β = 0 : conductivité constante.",
+        "β = ±0,001 et ±0,003 K⁻¹ : conductivité variable.",
+        "ε = βΔT."
+      ],
+      "takeaway": "Le cas variable est présenté théoriquement.",
+      "photos": [],
+      "images": [],
+      "video": false,
+      "number": 6
+    },
+    {
+      "section": "01 · Physique",
+      "title": "Du phénomène au bilan",
+      "summary": "Comment déterminer T en chaque point et à chaque instant ?",
+      "visual": {
+        "type": "chips",
+        "items": [
+          "Énergie stockée",
+          "Conduction",
+          "Variation temporelle"
+        ]
+      },
+      "points": [
+        "Le freinage produit de la chaleur.",
+        "Le modèle simplifié étudie sa propagation."
+      ],
+      "takeaway": "Passons à l’équation de la chaleur.",
+      "photos": [],
+      "images": [],
+      "video": false,
+      "number": 7
+    },
+    {
+      "number": 8,
       "section": "02 · Mathématique",
       "title": "Le bilan énergétique",
       "summary": "La conservation de l’énergie et la loi de Fourier conduisent à l’équation de la chaleur.",
@@ -263,7 +274,7 @@ const siteContent = {
       "takeaway": "La chaleur se diffuse suivant les gradients de température."
     },
     {
-      "number": 8,
+      "number": 9,
       "section": "02 · Mathématique",
       "title": "Linéaire ou non linéaire ?",
       "summary": "La conductivité thermique dépend éventuellement de la température.",
@@ -282,10 +293,29 @@ const siteContent = {
       "takeaway": "La température modifie la conductivité, qui modifie à son tour la diffusion."
     },
     {
-      "number": 9,
+      "section": "02 · Mathématique",
+      "title": "Conditions et adimensionnement",
+      "summary": "Dirichlet : bord inférieur chaud, trois bords froids.",
+      "visual": {
+        "type": "equation",
+        "text": "∂θ/∂τ = ∇*·[(1 + εθ)∇*θ]"
+      },
+      "points": [
+        "T₀ = 20 °C ; T₁ = 200 °C.",
+        "D₀ = 6,996 × 10⁻⁵ m²/s ; temps caractéristique = 571,76 s.",
+        "Convection : variante théorique."
+      ],
+      "takeaway": "θ = (T − T₀)/(T₁ − T₀).",
+      "photos": [],
+      "images": [],
+      "video": false,
+      "number": 10
+    },
+    {
+      "number": 11,
       "section": "03 · Numérique",
       "title": "Du continu au discret",
-      "summary": "La plaque est divisée en nœuds régulièrement espacés. Chaque nœud intérieur échange avec quatre voisins.",
+      "summary": "Découper la plaque, approximer les dérivées, avancer dans le temps.",
       "photos": [],
       "images": [],
       "video": false,
@@ -293,14 +323,14 @@ const siteContent = {
         "type": "mesh"
       },
       "points": [
-        "N = 10, 20, 40, 80 intervalles ; h = a/N.",
-        "Schéma conservatif : conductivité aux milieux des arêtes.",
-        "Euler implicite et Crank–Nicolson discrétisent le temps."
+        "N = 20 ; h = 0,01 m ; 441 nœuds dont 361 inconnues.",
+        "Laplacien : (TN + TS + TE + TW − 4TP)/h².",
+        "Euler implicite utilisé : Δt = 0,1 s, 100 pas. Crank–Nicolson présenté comme alternative."
       ],
       "takeaway": "Le maillage convertit une équation continue en calculs algébriques."
     },
     {
-      "number": 10,
+      "number": 12,
       "section": "03 · Numérique",
       "title": "Deux systèmes à résoudre",
       "summary": "À chaque pas de temps, on construit un système d’équations pour les températures inconnues.",
@@ -312,14 +342,14 @@ const siteContent = {
         "text": "AT = b   /   F(T) = 0"
       },
       "points": [
-        "Cas linéaire : Jacobi, Gauss-Seidel, SOR, Newton et gradient.",
-        "Cas non linéaire : Newton multivarié et descente de gradient.",
-        "Comparaison par résidu, erreur, temps et itérations."
+        "Jacobi : anciennes valeurs ; Gauss–Seidel : nouvelles valeurs ; SOR : relaxation ω = 1,5.",
+        "Newton : correction par la jacobienne ; gradient : minimisation du résidu.",
+        "Le code fourni traite le cas linéaire. Le cas non linéaire nécessite un assemblage adapté."
       ],
       "takeaway": "Le choix de la méthode dépend notamment de la non-linéarité."
     },
     {
-      "number": 11,
+      "number": 13,
       "section": "04 · Informatique",
       "title": "Architecture MATLAB",
       "summary": "Un script principal organise les données, les calculs et les figures.",
@@ -336,36 +366,19 @@ const siteContent = {
         ]
       },
       "points": [
-        "Maillage et loi de conductivité.",
-        "Résidu, jacobienne et boucle temporelle.",
-        "Calcul des températures, gradients et flux."
+        "entrees.m : paramètres, maillage et vecteur initial.",
+        "assemblage.m : L = kron(I,D) + kron(D,I), A = I − rL, b = u + rg.",
+        "solveurs.m : 100 pas temporels, cinq méthodes, tolérance 10⁻⁶.",
+        "sorties.m : reshape, gradient, loi de Fourier et carte thermique.",
+        "main.m : pilote toutes les fonctions."
       ],
       "takeaway": "Un seul lancement doit reproduire les résultats du projet."
     },
     {
-      "number": 12,
-      "section": "04 · Informatique",
-      "title": "Vérifier avant d’interpréter",
-      "summary": "Des tests permettent de vérifier la cohérence du programme et la qualité des solutions.",
-      "photos": [],
-      "images": [],
-      "video": false,
-      "visual": {
-        "type": "equation",
-        "text": "Jᶠv ≈ [F(T+ηv) − F(T)]/η"
-      },
-      "points": [
-        "Références analytiques de Fourier et Kirchhoff.",
-        "Contrôle de la jacobienne et du bilan énergétique.",
-        "Résidu relatif, convergence et ordre de précision."
-      ],
-      "takeaway": "Un résultat numérique doit être validé avant d’être exploité."
-    },
-    {
-      "number": 13,
+      "number": 14,
       "section": "05 · Résultats",
       "title": "Visualiser la chaleur",
-      "summary": "Nous analyserons les cartes de température et les gradients thermiques obtenus avec MATLAB.",
+      "summary": "Aperçu numérique du calcul linéaire à 10 s, à valider sous MATLAB.",
       "photos": [],
       "images": [],
       "video": false,
@@ -373,16 +386,14 @@ const siteContent = {
         "type": "plate"
       },
       "points": [
-        "Champ T(x,y,t), gradient ",
-        "∇T",
-        " et flux par bord.",
-        "Localiser les zones à fort gradient.",
-        "Les figures calculées restent à intégrer."
+        "Tmin = 20 °C ; Tmax = 200 °C ; centre ≈ 21,58 °C (aperçu du PPT).",
+        "Flux q = −k∇T.",
+        "Les cartes ne sont pas des captures MATLAB authentiques."
       ],
       "takeaway": "Le schéma affiché est illustratif : aucun résultat numérique n’est inventé."
     },
     {
-      "number": 14,
+      "number": 15,
       "section": "05 · Résultats",
       "title": "Comparer les méthodes",
       "summary": "La comparaison ne repose pas uniquement sur le nombre d’itérations.",
@@ -399,14 +410,14 @@ const siteContent = {
         ]
       },
       "points": [
-        "Tracer l’historique du résidu et l’erreur selon le pas.",
-        "Comparer les cinq méthodes en cas linéaire.",
-        "Les courbes et tableaux seront ajoutés après validation."
+        "Aperçu du PPT : Jacobi 10, GS 7, SOR 23, Newton 1, gradient 27 itérations.",
+        "Erreur RMS : 0,701 → 0,035 °C ; référence 161 × 161.",
+        "Valeurs à valider sous MATLAB ; ne pas confondre coût et nombre d’itérations."
       ],
       "takeaway": "Le coût par itération est différent selon la méthode."
     },
     {
-      "number": 15,
+      "number": 16,
       "section": "05 · Résultats",
       "title": "Interpréter scientifiquement",
       "summary": "Cinq axes structurent l’analyse, conformément au guide du professeur.",
@@ -431,7 +442,7 @@ const siteContent = {
       "takeaway": "Les coins à températures discontinues nécessitent une attention particulière."
     },
     {
-      "number": 16,
+      "number": 17,
       "section": "Conclusion",
       "title": "Du réel au modèle",
       "summary": "Le mini-projet permet d’étudier la diffusion thermique avec une démarche de modélisation complète.",
@@ -448,7 +459,7 @@ const siteContent = {
         ]
       },
       "points": [
-        "Les conclusions chiffrées seront tirées des simulations validées.",
+        "Les résultats numériques présentés restent à valider sous MATLAB.",
         "Limites : géométrie et matériau du frein réel non reproduits.",
         "Perspective : modèle thermique plus réaliste du disque."
       ],
